@@ -26,7 +26,7 @@ async function bootstrap() {
     .filter((origin): origin is string => Boolean(origin));
   app.enableCors({
     origin: [...new Set(origins)],
-    allowedHeaders: ["content-type", "authorization", "x-customer-token", "x-order-key"],
+    allowedHeaders: ["content-type", "authorization", "x-customer-token", "x-order-key", "x-chat-key"],
   });
   // Behind a load balancer or reverse proxy, set TRUST_PROXY (usually 1) so rate limits see each shopper's own IP.
   const trustProxy = process.env.TRUST_PROXY?.trim();

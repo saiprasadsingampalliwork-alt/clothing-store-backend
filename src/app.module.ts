@@ -1,6 +1,7 @@
 import { Module } from "@nestjs/common";
 import { AudiencesController } from "./audiences.controller";
 import { CatalogController } from "./catalog.controller";
+import { ChatController } from "./chat.controller";
 import { DeliveryController } from "./delivery.controller";
 import { FabricsController } from "./fabrics.controller";
 import { StylesController } from "./styles.controller";
@@ -19,7 +20,7 @@ import { StudioController } from "./studio.controller";
 import { UploadsController } from "./uploads.controller";
 
 @Module({
-  controllers: [AudiencesController, CatalogController, DeliveryController, FabricsController, CustomersController, OrdersController, PaymentsController, ReportsController, StudioController, StylesController, UploadsController, WhatsAppController],
+  controllers: [AudiencesController, CatalogController, ChatController, DeliveryController, FabricsController, CustomersController, OrdersController, PaymentsController, ReportsController, StudioController, StylesController, UploadsController, WhatsAppController],
   providers: [PrismaService, MailService, WhatsAppService, NudgesService, PaymentsService, OrdersService],
 })
 export class AppModule {}
