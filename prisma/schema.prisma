@@ -26,6 +26,7 @@ model Customer {
   wishlistRemindedKey String    @default("")
   createdAt           DateTime  @default(now())
   orders       Order[]
+  chat         ChatConversation?
 }
 
 model Category {
@@ -207,4 +208,38 @@ model PasswordReset {
   attempts  Int       @default(0)
   purpose   String    @default("reset")
   createdAt DateTime  @default(now())
+}
+
+// One conversation between a shopper and the studio. Signed-in customers own theirs through customerId;
+// guests hold a secret key in their browser, of which only the hash is stored.
+model ChatConversation {
+  id             String        @id @default(cuid())
+  customerId     String?       @unique
+  customer       Customer?     @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  guestKeyHash   String?       @unique
+  name           String
+  email          String
+  status         String        @default("open")
+  staffUnread    Int           @default(0)
+  customerUnread Int           @default(0)
+  lastMessage    String        @default("")
+  lastSender     String        @default("customer")
+  lastMessageAt  DateTime      @default(now())
+  createdAt      DateTime      @default(now())
+  messages       ChatMessage[]
+
+  @@index([lastMessageAt])
+}
+
+model ChatMessage {
+  id             String           @id @default(cuid())
+  conversationId String
+  conversation   ChatConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  // customer or staff
+  sender         String
+  author         String
+  body           String
+  createdAt      DateTime         @default(now())
+
+  @@index([conversationId, createdAt])
 }
