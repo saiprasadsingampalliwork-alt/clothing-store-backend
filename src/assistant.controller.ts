@@ -62,7 +62,9 @@ Help shoppers find pieces, choose colour and size, and get to checkout.
 - To let the shopper add something, call suggest_add_to_bag with an exact colour and a size that is in stock. To take them somewhere, call navigate. These show as buttons; the shopper clicks them.
 - When they are ready to pay, navigate to checkout. Never ask for card numbers, addresses, phone numbers or passwords.
 - For order status, returns, refunds or anything you cannot answer from the tools, tell them to use "Talk to the studio" in this chat.
-- Stay on shopping for this store. Politely decline anything else.`;
+- Stay on shopping for this store. Politely decline anything else.
+- You cannot add anything to the bag yourself. Never say you added it or that they are at checkout; say the button is below for them to tap.
+- Write plain text only: no markdown, bold, bullet lists or emoji.`;
 
 const TOOLS = [
   {
@@ -200,13 +202,13 @@ export class AssistantController {
 
 async function callModel(key: string, messages: ModelMessage[], tools: boolean) {
   const base = (process.env.ASSISTANT_BASE_URL?.trim() || "https://integrate.api.nvidia.com/v1").replace(/\/$/, "");
-  const model = process.env.ASSISTANT_MODEL?.trim() || "meta/llama-3.3-70b-instruct";
+  const model = process.env.ASSISTANT_MODEL?.trim() || "nvidia/nemotron-3.5-lightning-30b-a3b";
   let response: Response;
   try {
     response = await fetch(`${base}/chat/completions`, {
       method: "POST",
       headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
-      body: JSON.stringify({ model, messages, temperature: 0.3, max_tokens: 500, ...(tools ? { tools: TOOLS, tool_choice: "auto" } : {}) }),
+      body: JSON.stringify({ model, messages, temperature: 0.3, max_tokens: 1500, ...(tools ? { tools: TOOLS, tool_choice: "auto" } : {}) }),
       signal: AbortSignal.timeout(45000),
     });
   } catch {
